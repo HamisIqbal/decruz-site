@@ -9,8 +9,9 @@ export const footer = {
       title: "Navigate",
       links: [
         ...navItems,
-        // Discreet entry — sits among the nav links so it isn't conspicuous.
+        // Discreet entries — sit among the nav links so they aren't conspicuous.
         { label: "Setting Expectations Video", href: "/setting-expectations" },
+        { label: "Client Onboarding", href: "/onboarding" },
       ],
     },
     {
