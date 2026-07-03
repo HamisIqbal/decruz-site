@@ -68,7 +68,7 @@ export const testimonials: Testimonial[] = [
     role: "Owner",
     company: "MIM Construction",
     poster: `/testimonials/tapia.webp`,
-    videoSrc: `${CLOUD}/v1782762747/MIM_Construction_-_Owner_Omar_Tapia_tltax9.mp4`,
+    videoSrc: `${CLOUD}/v1783109803/Omar-Tapia-Owner-MIM-Construction-TESTIMONIAL_rjmzew.mp4`,
   },
   {
     id: "diego",
