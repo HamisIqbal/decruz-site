@@ -121,7 +121,7 @@ function ReviewCard({
         {review.quote}
       </blockquote>
 
-      <footer className="mt-6 flex flex-col items-center gap-0.5">
+      <footer className="mt-auto flex flex-col items-center gap-0.5 pt-6">
         <span className="font-display text-lg font-semibold leading-tight text-ink">
           {review.name}
         </span>
