@@ -8,7 +8,10 @@ import { CookieConsent } from "@/components/analytics/CookieConsent";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://decruz.agency"),
+  // NOTE: OG/absolute URLs are built from this. Must be a domain that resolves
+  // publicly or social crawlers report "fetch failed". Swap to the GoDaddy
+  // domain at deploy time.
+  metadataBase: new URL("https://decruz-site.vercel.app"),
   title: {
     default: "deCRUZ | Construction Marketing",
     template: "%s | deCRUZ",
