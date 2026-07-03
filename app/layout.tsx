@@ -22,6 +22,21 @@ export const metadata: Metadata = {
     title: "deCRUZ | Construction Marketing",
     description:
       "We turn builders into brands clients can't ignore. Brand, site, and demand generation for construction.",
+    images: [
+      {
+        url: "/og/og_image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "deCRUZ | Construction Marketing",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "deCRUZ | Construction Marketing",
+    description:
+      "We turn builders into brands clients can't ignore. Brand, site, and demand generation for construction.",
+    images: ["/og/og_image.jpg"],
   },
   robots: { index: true, follow: true },
 };
