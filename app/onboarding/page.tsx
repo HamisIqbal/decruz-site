@@ -55,10 +55,10 @@ export default function OnboardingPage() {
         <span className="eyebrow text-ink-muted">Client Onboarding</span>
 
         <h1 className="font-display text-[1.4rem] font-semibold leading-[1.15] tracking-[-0.01em] text-balance sm:text-[1.85rem] md:text-[2.4rem] lg:text-[2.75rem]">
-          <span className="block whitespace-nowrap">
+          <span className="block sm:whitespace-nowrap">
             Thank you for jumping on board
           </span>
-          <span className="block whitespace-nowrap">and joining the team!</span>
+          <span className="block sm:whitespace-nowrap">and joining the team!</span>
         </h1>
 
         <div

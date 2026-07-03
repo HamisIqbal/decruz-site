@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { SITE_URL } from "@/content/site";
 import { fontVariables } from "./fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -8,10 +9,8 @@ import { CookieConsent } from "@/components/analytics/CookieConsent";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  // NOTE: OG/absolute URLs are built from this. Must be a domain that resolves
-  // publicly or social crawlers report "fetch failed". Swap to the GoDaddy
-  // domain at deploy time.
-  metadataBase: new URL("https://decruz-site.vercel.app"),
+  // OG/absolute URLs are built from this. Single source of truth is SITE_URL.
+  metadataBase: new URL(SITE_URL),
   title: {
     default: "deCRUZ | Construction Marketing",
     template: "%s | deCRUZ",
