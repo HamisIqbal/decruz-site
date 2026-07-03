@@ -38,10 +38,10 @@ const steps: Step[] = [
   },
   {
     n: "03",
-    title: "Project Photos",
-    text: "Send us photos of projects you've completed in the past. Please give us 3 projects to pick from, let us know which projects they are, and communicate with the homeowners so it is safe for us to come back and record on those jobs.",
+    title: "Submit Ad Shoot Script Form",
+    text: "Send us photos of projects you've completed in the past or are currently working on. Please provide three projects for us to choose from, each one already confirmed with the homeowner as approved for us to return and record on site.",
     cta: {
-      label: "Upload Your Photos",
+      label: "Link to Form",
       href: "https://forms.decruzmarketing.com/widget/form/NMr9jimh1APeyP6iSISg?notrack=true",
     },
   },
@@ -51,7 +51,7 @@ export default function OnboardingPage() {
   return (
     <main className="bg-white text-ink">
       {/* ── Headline ─────────────────────────────────────────────── */}
-      <section className="mx-auto flex max-w-[52rem] flex-col items-center gap-6 px-[var(--gutter)] pt-[calc(var(--nav-h)+clamp(48px,9vh,112px))] pb-[clamp(40px,7vh,72px)] text-center">
+      <section className="mx-auto flex max-w-[52rem] flex-col items-center gap-6 px-[var(--gutter)] pt-[calc(var(--nav-h)+clamp(16px,4vh,56px))] pb-[clamp(40px,7vh,72px)] text-center">
         <span className="eyebrow text-ink-muted">Client Onboarding</span>
 
         <h1 className="font-display text-[1.4rem] font-semibold leading-[1.15] tracking-[-0.01em] text-balance sm:text-[1.85rem] md:text-[2.4rem] lg:text-[2.75rem]">
