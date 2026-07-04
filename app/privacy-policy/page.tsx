@@ -68,9 +68,12 @@ export default function PrivacyPolicyPage() {
         unless you intentionally re-opt in.
       </p>
       <p>
-        <strong>Help &amp; Support:</strong> Reply HELP for assistance or
-        contact us directly at{" "}
-        <a href="mailto:decruzmarketing@gmail.com">decruzmarketing@gmail.com</a>.
+        <strong>Help &amp; Support:</strong> If you experience any issues with
+        the messaging program, reply with the keyword HELP for more assistance,
+        or reach out directly to{" "}
+        <a href="mailto:decruzmarketing@gmail.com">decruzmarketing@gmail.com</a>{" "}
+        or call <a href="tel:+16615644775">(661) 564-4775</a> during regular
+        business hours.
       </p>
       <p>
         <strong>SMS Data Protection Statement:</strong> No mobile information
