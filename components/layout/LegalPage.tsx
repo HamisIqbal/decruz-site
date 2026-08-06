@@ -34,7 +34,7 @@ export function LegalPage({
       <div className="shell grid grid-cols-1 gap-x-16 gap-y-10 pt-[calc(var(--nav-h)+clamp(56px,10vh,120px))] pb-[clamp(72px,12vh,160px)] lg:grid-cols-[minmax(0,18rem)_minmax(0,1fr)]">
         {/* Title rail — becomes a sticky sidebar on laptop/desktop. */}
         <header className="lg:sticky lg:top-[calc(var(--nav-h)+2.5rem)] lg:self-start">
-          <p className="eyebrow mb-4">Decruz Marketing</p>
+          <p className="eyebrow mb-4">deCRUZ Marketing Inc.</p>
           <h1 className="font-display text-[2rem] font-semibold leading-[1.05] tracking-[-0.02em] text-ink sm:text-[2.6rem]">
             {title}
           </h1>

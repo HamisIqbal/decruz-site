@@ -5,7 +5,7 @@ import { LegalPage } from "@/components/layout/LegalPage";
 export const metadata: Metadata = {
   title: "Terms of Service",
   description:
-    "Decruz Marketing SMS messaging terms, compliance information, and general terms of service governing use of our website.",
+    "deCRUZ Marketing Inc. SMS messaging terms, compliance information, and general terms of service governing use of our website.",
 };
 
 export default function TermsPage() {
@@ -15,7 +15,7 @@ export default function TermsPage() {
 
       <h3>1. Program Description</h3>
       <p>
-        Decruz Marketing offers a mobile messaging program that sends
+        deCRUZ Marketing Inc. offers a mobile messaging program that sends
         appointment confirmations, scheduling reminders, and customer support
         updates to customers who have booked a strategy session or requested
         information through our website at{" "}
@@ -39,8 +39,8 @@ export default function TermsPage() {
       <p>
         If you experience any issues with the messaging program, reply with the
         keyword HELP for more assistance, or reach out directly to{" "}
-        <a href="mailto:decruzmarketing@gmail.com">decruzmarketing@gmail.com</a>{" "}
-        or call <a href="tel:+16615644775">(661) 564-4775</a> during regular
+        <a href="mailto:Adan@decruzmarketing.com">Adan@decruzmarketing.com</a>{" "}
+        or call <a href="tel:+16614917726">(661) 491-7726</a> during regular
         business hours.
       </p>
 
@@ -70,7 +70,7 @@ export default function TermsPage() {
 
       <h3>8. Privacy Policy</h3>
       <p>
-        Decruz Marketing values your privacy. No mobile information will be
+        deCRUZ Marketing Inc. values your privacy. No mobile information will be
         shared with third parties or affiliates for marketing or promotional
         purposes. For all other privacy-related inquiries, please refer to our{" "}
         <Link href="/privacy-policy">Privacy Policy</Link>.
@@ -78,8 +78,8 @@ export default function TermsPage() {
 
       <h2>General Terms of Service</h2>
       <p>
-        This website (the &ldquo;Site&rdquo;) is owned and operated by Decruz
-        Marketing (&ldquo;COMPANY,&rdquo; &ldquo;we&rdquo; or &ldquo;us&rdquo;).
+        This website (the &ldquo;Site&rdquo;) is owned and operated by deCRUZ
+        Marketing Inc. (&ldquo;COMPANY,&rdquo; &ldquo;we&rdquo; or &ldquo;us&rdquo;).
         By using the Site, you agree to be bound by these Terms of Service and to
         use the Site in accordance with these Terms of Service and our Privacy
         Policy. Accessing the Site in any manner, whether automated or
@@ -90,7 +90,7 @@ export default function TermsPage() {
       <h3>Intellectual Property Rights</h3>
       <p>
         <strong>Our Limited License to You.</strong> This Site and all materials
-        available on it are the property of Decruz Marketing and are protected
+        available on it are the property of deCRUZ Marketing Inc. and are protected
         by copyright, trademark, and other intellectual property laws. The Site
         is provided solely for your personal non-commercial use. You may not
         modify, copy, reproduce, republish, or distribute any material from the
@@ -99,7 +99,7 @@ export default function TermsPage() {
       <p>
         <strong>Your License to Us.</strong> By submitting any material to us via
         the Site or digital venues, you represent that you own the material. You
-        grant Decruz Marketing a royalty-free, perpetual, non-exclusive,
+        grant deCRUZ Marketing Inc. a royalty-free, perpetual, non-exclusive,
         worldwide license to use, modify, and distribute such material for
         business purposes.
       </p>
@@ -108,7 +108,7 @@ export default function TermsPage() {
       <p>
         The information, products, and services offered on or through the Site
         are provided &ldquo;as is&rdquo; and without warranties of any kind. You
-        agree to indemnify and hold harmless Decruz Marketing and its affiliates
+        agree to indemnify and hold harmless deCRUZ Marketing Inc. and its affiliates
         from any claims arising out of your breach of these Terms of Service.
       </p>
 
@@ -147,12 +147,12 @@ export default function TermsPage() {
         If you have questions about these Terms of Service, please contact us at:
       </p>
       <p>
-        <strong>Decruz Marketing</strong>
+        <strong>deCRUZ Marketing Inc.</strong>
         <br />
-        Phone: <a href="tel:+16615644775">(661) 564-4775</a>
+        Phone: <a href="tel:+16614917726">(661) 491-7726</a>
         <br />
         Email:{" "}
-        <a href="mailto:decruzmarketing@gmail.com">decruzmarketing@gmail.com</a>
+        <a href="mailto:Adan@decruzmarketing.com">Adan@decruzmarketing.com</a>
         <br />
         Website:{" "}
         <a href="https://decruzmarketing.com" target="_blank" rel="noreferrer">

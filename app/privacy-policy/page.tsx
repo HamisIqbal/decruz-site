@@ -4,7 +4,7 @@ import { LegalPage } from "@/components/layout/LegalPage";
 export const metadata: Metadata = {
   title: "Privacy Policy",
   description:
-    "How Decruz Marketing collects, uses, and protects your personal information, including SMS opt-in data and consent records.",
+    "How deCRUZ Marketing Inc. collects, uses, and protects your personal information, including SMS opt-in data and consent records.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -15,7 +15,7 @@ export default function PrivacyPolicyPage() {
           Important Notice Regarding Text Messaging Data
         </p>
         <p>
-          Decruz Marketing (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or
+          deCRUZ Marketing Inc. (&ldquo;we,&rdquo; &ldquo;us,&rdquo; or
           &ldquo;our&rdquo;) <strong>DOES NOT</strong> share customer opt-in
           information, including phone numbers and consent records, with any
           affiliates or third parties for marketing, promotional, or any other
@@ -71,8 +71,8 @@ export default function PrivacyPolicyPage() {
         <strong>Help &amp; Support:</strong> If you experience any issues with
         the messaging program, reply with the keyword HELP for more assistance,
         or reach out directly to{" "}
-        <a href="mailto:decruzmarketing@gmail.com">decruzmarketing@gmail.com</a>{" "}
-        or call <a href="tel:+16615644775">(661) 564-4775</a> during regular
+        <a href="mailto:Adan@decruzmarketing.com">Adan@decruzmarketing.com</a>{" "}
+        or call <a href="tel:+16614917726">(661) 491-7726</a> during regular
         business hours.
       </p>
       <p>
@@ -142,14 +142,14 @@ export default function PrivacyPolicyPage() {
         contact:
       </p>
       <p>
-        <strong>Decruz Marketing</strong>
+        <strong>deCRUZ Marketing Inc.</strong>
         <br />
         Address: 6201 Madan St., Bakersfield CA 93307
         <br />
-        Phone: <a href="tel:+16615644775">(661) 564-4775</a>
+        Phone: <a href="tel:+16614917726">(661) 491-7726</a>
         <br />
         Email:{" "}
-        <a href="mailto:decruzmarketing@gmail.com">decruzmarketing@gmail.com</a>
+        <a href="mailto:Adan@decruzmarketing.com">Adan@decruzmarketing.com</a>
         <br />
         Website:{" "}
         <a href="https://decruzmarketing.com" target="_blank" rel="noreferrer">

@@ -10,8 +10,10 @@ export const footer = {
       links: [
         ...navItems,
         // Discreet entries — sit among the nav links so they aren't conspicuous.
+        { label: "deCRUZ Deck", href: "/decruz-deck" },
         { label: "Setting Expectations Video", href: "/setting-expectations" },
         { label: "Client Onboarding", href: "/onboarding" },
+        { label: "Client Ad Shoot Prep", href: "/ad-shoot-prep" },
       ],
     },
     {
