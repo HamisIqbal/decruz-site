@@ -18,6 +18,21 @@ export const deckIntro = {
     "We handle your ads, videos, CRM, follow-ups, and support so you can focus on booking jobs and growing your business without guessing or wasting money.",
 } as const;
 
+/**
+ * Short pillar labels for the hero marquee. Condensed versions of the
+ * `deckIncluded` titles — kept explicit so the ticker reads cleanly at speed
+ * rather than wrapping full card headings.
+ */
+export const deckPillars: string[] = [
+  "Ad Strategy",
+  "Videography",
+  "Ad Management",
+  "CRM Software",
+  "CRM Training",
+  "Unlimited 1-on-1 Support",
+  "Weekly Performance Reviews",
+];
+
 /** The core offer — six cards, three per row on desktop. */
 export const deckIncluded: DeckItem[] = [
   {

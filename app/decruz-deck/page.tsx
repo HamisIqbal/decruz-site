@@ -20,8 +20,8 @@ import {
   deckBonusIntro,
   deckDeliverables,
   deckIncluded,
-  deckIntro,
 } from "@/content/deck";
+import { DeckHero } from "@/components/sections/DeckHero";
 import { Button } from "@/components/ui/Button";
 import { FORM_LINK } from "@/content/site";
 
@@ -54,31 +54,7 @@ export default function DecruzDeckPage() {
   return (
     <main className="bg-white text-ink">
       {/* ── Offer statement ──────────────────────────────────────── */}
-      <section className="px-[var(--gutter)] pt-[calc(var(--nav-h)+clamp(16px,4vh,56px))] pb-[clamp(48px,8vh,88px)]">
-        <div className="relative isolate overflow-hidden rounded-xl bg-black px-6 py-[clamp(48px,8vh,88px)] text-white sm:px-10">
-          {/* Faint blueprint grid — same signature as the footer. */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 opacity-[0.07] [background-image:linear-gradient(var(--color-white)_1px,transparent_1px),linear-gradient(90deg,var(--color-white)_1px,transparent_1px)] [background-size:72px_72px] [mask-image:radial-gradient(ellipse_at_50%_0%,black,transparent_75%)]"
-          />
-
-          <div className="relative mx-auto flex max-w-[52rem] flex-col items-center gap-6 text-center">
-            <span className="eyebrow [color:var(--color-paper-muted)]">
-              {deckIntro.eyebrow}
-            </span>
-
-            <h1 className="font-display text-[1.75rem] font-semibold leading-[1.08] tracking-[-0.02em] text-balance text-white sm:text-[2.4rem] md:text-[2.9rem] lg:text-[3.25rem]">
-              {deckIntro.heading}
-            </h1>
-
-            <div aria-hidden="true" className="h-px w-16 bg-blush" />
-
-            <p className="max-w-[46rem] text-[1.0625rem] leading-[1.6] text-paper-soft md:text-[1.1875rem]">
-              {deckIntro.subheading}
-            </p>
-          </div>
-        </div>
-      </section>
+      <DeckHero />
 
       {/* ── What's included ──────────────────────────────────────── */}
       <section
