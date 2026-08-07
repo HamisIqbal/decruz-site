@@ -39,37 +39,37 @@ export const deckIncluded: DeckItem[] = [
     icon: "Headphones",
     title: "Unlimited 1-on-1 Support",
     description:
-      "Direct access to Cesar and our team whenever you need help, have questions, or want to improve results.",
+      "Talk to Adan and the team as often as you like, whether you're stuck, curious, or chasing better numbers.",
   },
   {
     icon: "Target",
     title: "Done-For-You Ad Strategy",
     description:
-      "We build the full ad plan for your business, what to run, who to target, and how to get you more leads.",
+      "We map out the entire ad plan for you: the campaigns to run, the people to reach, and the path to more leads.",
   },
   {
     icon: "Video",
     title: "Videography for Your Ads",
     description:
-      "We film professional video ads for your business so you don't have to figure out what to record.",
+      "Our crew shoots polished video ads for you, so you never have to guess what to put in front of the camera.",
   },
   {
     icon: "TrendingUp",
     title: "Full Ad Management & Optimization",
     description:
-      "We launch, manage, test, and improve your ads every week to get you better leads over time.",
+      "Every week we run, test, and sharpen your campaigns so the quality of your leads keeps climbing.",
   },
   {
     icon: "Database",
     title: "CRM Software Included",
     description:
-      "All your leads go into one system where you can track every lead, appointments and sales generated from us.",
+      "Every lead lands in a single dashboard, so you can follow each one through to the appointments and sales we drive.",
   },
   {
     icon: "GraduationCap",
     title: "CRM Training Course",
     description:
-      "Short, simple videos that show you exactly how to use the system and follow up with leads.",
+      "Quick, plain-English videos walking you through the system and how to follow up with leads properly.",
   },
 ];
 
