@@ -19,9 +19,13 @@ import {
   deckBonuses,
   deckBonusIntro,
   deckDeliverables,
+  deckExamples,
   deckIncluded,
+  deckProof,
+  deckSampleSpecs,
 } from "@/content/deck";
 import { DeckHero } from "@/components/sections/DeckHero";
+import { DeckSampleCard } from "@/components/sections/DeckSampleCard";
 import { Button } from "@/components/ui/Button";
 import { FORM_LINK } from "@/content/site";
 
@@ -52,7 +56,7 @@ const icons: Record<string, LucideIcon> = {
 
 export default function DecruzDeckPage() {
   return (
-    <main className="bg-white text-ink">
+    <main className="bg-black text-white">
       {/* ── Offer statement ──────────────────────────────────────── */}
       <DeckHero />
 
@@ -62,10 +66,10 @@ export default function DecruzDeckPage() {
         className="mx-auto max-w-6xl px-[var(--gutter)] pb-[clamp(56px,9vh,96px)]"
       >
         <div className="mb-10 flex flex-col items-center gap-3 text-center sm:mb-12">
-          <span className="eyebrow text-ink-muted">What You Get</span>
+          <span className="eyebrow text-blush/70">What You Get</span>
           <h2
             id="deck-included-heading"
-            className="font-display text-[1.6rem] font-semibold tracking-[-0.02em] sm:text-[2.25rem]"
+            className="font-display text-[1.6rem] font-semibold tracking-[-0.02em] text-white sm:text-[2.25rem]"
           >
             Everything is handled for you
           </h2>
@@ -77,17 +81,24 @@ export default function DecruzDeckPage() {
             return (
               <li
                 key={item.title}
-                className="group flex flex-col gap-4 rounded-xl border border-line bg-paper-2 p-7 transition-[transform,box-shadow,border-color] duration-[280ms] [transition-timing-function:var(--ease-out-soft)] hover:-translate-y-1.5 hover:border-black/25 hover:shadow-[0_12px_40px_rgba(0,0,0,0.08)] sm:p-8"
+                className="group relative isolate flex flex-col gap-4 overflow-hidden rounded-xl border border-blush/15 bg-black p-7 transition-[transform,box-shadow,border-color] duration-[280ms] [transition-timing-function:var(--ease-out-soft)] hover:-translate-y-1.5 hover:border-blush/35 hover:shadow-[0_18px_50px_rgba(250,210,227,0.10)] sm:p-8"
               >
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-line bg-white text-ink transition-[background-color,transform] duration-[280ms] [transition-timing-function:var(--ease-out-soft)] group-hover:rotate-3 group-hover:bg-blush-wash">
+                {/* Blush hue washing up behind the copy — the only colour on
+                    the card, so the tile and text stay pure black-on-black. */}
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_12%_0%,rgba(250,210,227,0.15),transparent_62%)] opacity-80 transition-opacity duration-[280ms] [transition-timing-function:var(--ease-out-soft)] group-hover:opacity-100"
+                />
+
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-md border border-blush/25 bg-black text-blush transition-[border-color,transform] duration-[280ms] [transition-timing-function:var(--ease-out-soft)] group-hover:rotate-3 group-hover:border-blush/50">
                   <Icon className="h-6 w-6" strokeWidth={1.5} aria-hidden="true" />
                 </span>
 
-                <h3 className="font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.01em] sm:text-[1.35rem]">
+                <h3 className="font-display text-[1.25rem] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[1.35rem]">
                   {item.title}
                 </h3>
 
-                <p className="text-[0.975rem] leading-[1.6] text-ink-soft">
+                <p className="text-[0.975rem] leading-[1.6] text-paper-soft">
                   {item.description}
                 </p>
               </li>
@@ -111,18 +122,22 @@ export default function DecruzDeckPage() {
             return (
               <li
                 key={item.title}
-                className="flex items-start gap-4 rounded-xl border border-line bg-blush-wash px-6 py-5"
+                className="relative isolate flex items-start gap-4 overflow-hidden rounded-xl border border-blush/20 bg-black px-6 py-5"
               >
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(130%_100%_at_0%_50%,rgba(250,210,227,0.14),transparent_65%)]"
+                />
                 <Icon
-                  className="mt-0.5 h-5 w-5 shrink-0 text-rose"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-blush"
                   strokeWidth={1.6}
                   aria-hidden="true"
                 />
                 <div className="flex flex-col gap-1">
-                  <h3 className="font-display text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em]">
+                  <h3 className="font-display text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em] text-white">
                     {item.title}
                   </h3>
-                  <p className="text-[0.9rem] leading-[1.55] text-ink-soft">
+                  <p className="text-[0.9rem] leading-[1.55] text-paper-soft">
                     {item.description}
                   </p>
                 </div>
@@ -130,6 +145,43 @@ export default function DecruzDeckPage() {
             );
           })}
         </ul>
+
+        {/* What the money actually buys: the deliverables themselves, then
+            what they earned the clients running them. */}
+        <div className="mt-12 sm:mt-14">
+          <div className="mb-6 flex flex-col items-center gap-3 text-center">
+            <span className="eyebrow text-blush/70">See The Work</span>
+            <h3 className="font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]">
+              Here&rsquo;s what you get for your money
+            </h3>
+            <ul className="flex flex-wrap items-center justify-center gap-2">
+              {deckSampleSpecs.map((spec) => (
+                <li
+                  key={spec}
+                  className="rounded-pill border border-blush/25 px-3.5 py-1.5 font-mono text-[0.65rem] font-medium uppercase tracking-[0.14em] text-blush"
+                >
+                  {spec}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <ul className="mx-auto grid max-w-[44rem] gap-4 sm:grid-cols-2">
+            {deckExamples.map((sample) => (
+              <DeckSampleCard key={sample.src} sample={sample} />
+            ))}
+          </ul>
+
+          <h3 className="mb-6 mt-12 text-center font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]">
+            And here&rsquo;s what it did for them
+          </h3>
+
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {deckProof.map((sample) => (
+              <DeckSampleCard key={sample.src} sample={sample} />
+            ))}
+          </ul>
+        </div>
       </section>
 
       {/* ── Sign-up-today bonuses (dark band) ────────────────────── */}
@@ -164,16 +216,21 @@ export default function DecruzDeckPage() {
             </h2>
           </div>
 
-          <ul className="grid gap-px overflow-hidden rounded-xl border border-line-inverse bg-white/[0.14] sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-px overflow-hidden rounded-xl border border-blush/20 bg-blush/20 sm:grid-cols-2 lg:grid-cols-4">
             {deckBonuses.map((item, i) => {
               const Icon = icons[item.icon];
               return (
                 <li
                   key={item.title}
-                  className="group flex flex-col gap-4 bg-black p-7 transition-colors duration-[280ms] [transition-timing-function:var(--ease-out-soft)] hover:bg-white/[0.04] sm:p-8"
+                  className="group relative isolate flex flex-col gap-4 bg-black p-7 transition-colors duration-[280ms] [transition-timing-function:var(--ease-out-soft)] hover:bg-blush/[0.05] sm:p-8"
                 >
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_12%_0%,rgba(250,210,227,0.13),transparent_62%)]"
+                  />
+
                   <div className="flex items-center justify-between gap-3">
-                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-md bg-blush text-black transition-transform duration-[280ms] [transition-timing-function:var(--ease-out-soft)] group-hover:-rotate-3">
+                    <span className="inline-flex h-11 w-11 items-center justify-center rounded-md border border-blush/25 bg-black text-blush transition-[border-color,transform] duration-[280ms] [transition-timing-function:var(--ease-out-soft)] group-hover:-rotate-3 group-hover:border-blush/50">
                       <Icon
                         className="h-5 w-5"
                         strokeWidth={1.6}
@@ -204,14 +261,18 @@ export default function DecruzDeckPage() {
 
       {/* ── Close ────────────────────────────────────────────────── */}
       <section className="mx-auto max-w-[52rem] px-[var(--gutter)] py-[clamp(72px,11vh,144px)]">
-        <div className="flex flex-col items-center gap-5 rounded-xl border border-line bg-paper-2 px-6 py-10 text-center">
-          <span className="eyebrow text-ink-muted">Next Step</span>
-          <p className="max-w-[42rem] font-display text-[1.35rem] font-semibold leading-[1.2] tracking-[-0.01em] sm:text-[1.75rem]">
+        <div className="relative isolate flex flex-col items-center gap-5 overflow-hidden rounded-xl border border-blush/20 bg-black px-6 py-10 text-center">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_120%_at_50%_0%,rgba(250,210,227,0.16),transparent_65%)]"
+          />
+          <span className="eyebrow text-blush/70">Next Step</span>
+          <p className="max-w-[42rem] font-display text-[1.35rem] font-semibold leading-[1.2] tracking-[-0.01em] text-white sm:text-[1.75rem]">
             Let&rsquo;s get your ads running and your calendar full.
           </p>
           <Button
             href={FORM_LINK}
-            variant="primary"
+            variant="inverse"
             size="lg"
             data-cursor="cta"
             target="_blank"
@@ -219,7 +280,7 @@ export default function DecruzDeckPage() {
           >
             Book Your Free Strategy Session
           </Button>
-          <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-ink-muted">
+          <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-paper-muted">
             No contracts · No obligation · 30 minutes
           </p>
         </div>

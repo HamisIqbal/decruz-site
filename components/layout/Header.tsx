@@ -51,7 +51,6 @@ export function Header() {
     "/terms",
     "/onboarding",
     "/ad-shoot-prep",
-    "/decruz-deck",
   ];
   const lightTop =
     lightTopRoutes.some((route) => pathname?.startsWith(route)) ?? false;

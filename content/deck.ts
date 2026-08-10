@@ -95,6 +95,55 @@ export const deckDeliverables: DeckItem[] = [
   },
 ];
 
+/**
+ * Proof clips backing the deliverables strip above — real ads we ran and the
+ * client testimonials that came out of them. Cloudinary sources, so the page
+ * derives its own poster frame and playback transform from each `src`.
+ */
+export type DeckSample = { label: string; note: string; src: string };
+
+const CLOUD = "https://res.cloudinary.com/dcsewsmhd/video/upload";
+
+/** Plain "this is what lands in your hands" counts, shown above the clips. */
+export const deckSampleSpecs: string[] = [
+  "6–8 ad variations",
+  "3 organic content pieces per shoot",
+  "5 professional photos per shoot",
+];
+
+/** The deliverables themselves — what the work actually looks like. */
+export const deckExamples: DeckSample[] = [
+  {
+    label: "Your Ads",
+    note: "Here are some ads — this is what they look like. You get six to eight variations.",
+    src: `${CLOUD}/v1786364941/MIM_-_ADU_Ad_-_V6_uu3rdn.mp4`,
+  },
+  {
+    label: "Your Ads",
+    note: "Another set from a different shoot, cut for a different service.",
+    src: `${CLOUD}/v1786364985/Trujilo_ads_decruz_deck_mg61cc.mp4`,
+  },
+];
+
+/** What those deliverables did for the clients running them. */
+export const deckProof: DeckSample[] = [
+  {
+    label: "MIM Construction",
+    note: "This client made $727,000 as of August 6th.",
+    src: `${CLOUD}/v1786364442/Testimonial_-MIM_Construction_g2mg2q.mp4`,
+  },
+  {
+    label: "Whitestone Construction",
+    note: "This client's ad made him $200,000 in the last five months, as of August 6th.",
+    src: `${CLOUD}/v1786364876/WHITE_STONE_TESTIMONIAL_nfen1g.mp4`,
+  },
+  {
+    label: "Trujillo",
+    note: "This client closed more than $300,000 in pool projects as of August 6th.",
+    src: `${CLOUD}/v1786364413/Trujilo_decruz_deck_uzsamb.mp4`,
+  },
+];
+
 /** Sign-up-today bonuses — rendered on the dark band. */
 export const deckBonusIntro = {
   eyebrow: "Sign-up bonus",

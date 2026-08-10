@@ -67,7 +67,9 @@ export function DeckHero() {
         ref={panelRef}
         onPointerMove={handleMove}
         onPointerLeave={() => glow.set(0)}
-        className="relative isolate overflow-hidden rounded-xl bg-black pt-[clamp(48px,8vh,88px)] text-white"
+        /* The page behind this panel is black too, so a blush hairline is what
+           keeps the panel readable as its own surface. */
+        className="relative isolate overflow-hidden rounded-xl border border-blush/20 bg-black pt-[clamp(48px,8vh,88px)] text-white"
       >
         {/* ── Ambient layers (all decorative) ───────────────────── */}
 
