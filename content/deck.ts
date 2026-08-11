@@ -123,6 +123,39 @@ export const deckExamples: DeckSample[] = [
     note: "Another set from a different shoot, cut for a different service.",
     src: `${CLOUD}/v1786364985/Trujilo_ads_decruz_deck_mg61cc.mp4`,
   },
+  {
+    label: "Your Ads",
+    note: "A client's second time on camera — the shoots get easier every round.",
+    src: `${CLOUD}/v1786460845/CLIENTS_2nd_Time_On_Camera_dt2new.mp4`,
+  },
+];
+
+/**
+ * Cover photos from the five-per-shoot professional photo package — the client's
+ * logo is placed on the cover shot. Local files, unlike the Cloudinary clips.
+ */
+export type DeckPhoto = {
+  label: string;
+  src: string;
+  alt: string;
+};
+
+export const deckCoverPhotos: DeckPhoto[] = [
+  {
+    label: "Intrepid Plastering LLC",
+    src: "/decruz-deck-images/Intrepid-plastering-llc-professional-photoshoot-for-marketing.jpg",
+    alt: "Freshly plastered stucco home exterior under a clear blue sky, with the Intrepid Plastering LLC logo across the top.",
+  },
+  {
+    label: "Whitestone Construction",
+    src: "/decruz-deck-images/Whitestone-construction-cabinetry-professional-photoshoot-for-marketing.jpg",
+    alt: "Contractor in a Whitestone Construction shirt standing in a finished white kitchen, with the Whitestone Construction & Cabinetry logo in the lower corner.",
+  },
+  {
+    label: "Avila's Construction",
+    src: "/decruz-deck-images/Avilas-construction-photoshoot-for-professional-marketing.webp",
+    alt: "Finished kitchen remodel with deep navy cabinets, quartz waterfall counters and a marble backsplash, with the Avila's Construction logo in the lower left.",
+  },
 ];
 
 /** What those deliverables did for the clients running them. */

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import {
   BadgeCheck,
   BookOpen,
@@ -18,6 +19,7 @@ import {
 import {
   deckBonuses,
   deckBonusIntro,
+  deckCoverPhotos,
   deckDeliverables,
   deckExamples,
   deckIncluded,
@@ -146,9 +148,60 @@ export default function DecruzDeckPage() {
           })}
         </ul>
 
+        {/* ── Cover photos ───────────────────────────────────────── */}
+        <section
+          aria-labelledby="deck-photos-heading"
+          className="mt-12 sm:mt-14"
+        >
+          <div className="mb-10 flex flex-col items-center gap-3 text-center">
+            <span className="eyebrow text-blush/70">Photoshoots</span>
+            <h2
+              id="deck-photos-heading"
+              className="font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]"
+            >
+              Here are cover photo examples of professional photos
+            </h2>
+          </div>
+
+          {/* Deliberately not the clip treatment: these read as physical prints
+              — a pale mat around the image, caption set inside the mat, and the
+              middle plate dropped down the page so the row isn't the flat grid
+              the video rows below use. */}
+          <ul className="mx-auto grid max-w-[64rem] gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
+            {deckCoverPhotos.map((photo, i) => (
+              <li
+                key={photo.src}
+                className={`group ${i % 2 === 1 ? "sm:mt-16" : ""}`}
+              >
+                <figure className="rounded-sm bg-paper p-3 pb-0 shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-transform duration-[420ms] [transition-timing-function:var(--ease-out-soft)] group-hover:-translate-y-2 sm:p-4 sm:pb-0">
+                  <div className="overflow-hidden bg-black">
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      width={1080}
+                      height={1350}
+                      sizes="(min-width: 1024px) 20rem, (min-width: 640px) 28rem, 100vw"
+                      className="h-auto w-full transition-transform duration-[900ms] [transition-timing-function:var(--ease-out-soft)] group-hover:scale-[1.04]"
+                    />
+                  </div>
+
+                  <figcaption className="flex flex-col gap-1 px-1 py-4 text-ink sm:py-5">
+                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
+                      Cover photo · {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span className="font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.01em]">
+                      {photo.label}
+                    </span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+
         {/* What the money actually buys: the deliverables themselves, then
             what they earned the clients running them. */}
-        <div className="mt-12 sm:mt-14">
+        <div className="mt-16 sm:mt-20">
           <div className="mb-6 flex flex-col items-center gap-3 text-center">
             <span className="eyebrow text-blush/70">See The Work</span>
             <h3 className="font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]">
@@ -166,14 +219,15 @@ export default function DecruzDeckPage() {
             </ul>
           </div>
 
-          <ul className="mx-auto grid max-w-[44rem] gap-4 sm:grid-cols-2">
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {deckExamples.map((sample) => (
               <DeckSampleCard key={sample.src} sample={sample} />
             ))}
           </ul>
 
           <h3 className="mb-6 mt-12 text-center font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]">
-            And here&rsquo;s what it did for them
+            Here&rsquo;s one of the three pieces of organic content we did for
+            them
           </h3>
 
           <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -266,7 +320,7 @@ export default function DecruzDeckPage() {
             aria-hidden="true"
             className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(90%_120%_at_50%_0%,rgba(250,210,227,0.16),transparent_65%)]"
           />
-          <span className="eyebrow text-blush/70">Next Step</span>
+          <span className="eyebrow text-blush/70">Book Your Onboarding Call</span>
           <p className="max-w-[42rem] font-display text-[1.35rem] font-semibold leading-[1.2] tracking-[-0.01em] text-white sm:text-[1.75rem]">
             Let&rsquo;s get your ads running and your calendar full.
           </p>
@@ -278,7 +332,7 @@ export default function DecruzDeckPage() {
             target="_blank"
             rel="noreferrer"
           >
-            Book Your Free Strategy Session
+            Book Your Onboarding Call
           </Button>
           <p className="font-mono text-[0.7rem] font-medium uppercase tracking-[0.14em] text-paper-muted">
             No contracts · No obligation · 30 minutes

@@ -56,22 +56,29 @@ export function Header() {
     lightTopRoutes.some((route) => pathname?.startsWith(route)) ?? false;
   const solid = scrolled || lightTop;
 
-  // At the top the bar sits over the dark hero → light content; once condensed
-  // White-dominant site: nav content is always black on white. The bar is
-  // transparent over the white hero and gains a frosted backdrop on scroll.
+  // The deck runs on a black page and is walked through on calls, so its bar
+  // alone is a solid black slab from the top, with light content over it.
+  const blackBar = pathname?.startsWith("/decruz-deck") ?? false;
+
+  // White-dominant site: nav content is black on white once the bar is solid.
+  // The deck's black bar overrides that and always takes the light treatment.
+  const onDark = blackBar || !solid;
+
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-[20] border-b transition-colors duration-[240ms] [transition-timing-function:var(--ease-out-soft)] ${
-          scrolled
-            ? "border-line bg-white/95"
-            : "border-transparent bg-transparent"
+          blackBar
+            ? "border-white/15 bg-black"
+            : scrolled
+              ? "border-line bg-white/95"
+              : "border-transparent bg-transparent"
         }`}
       >
         <div className="flex h-[var(--nav-h)] items-center justify-between px-[var(--gutter)]">
           <Button
             href={primaryCta.href}
-            variant={solid ? "primary" : "inverse"}
+            variant={onDark ? "inverse" : "primary"}
             size="md"
             /* Mobile: compact, wraps to two lines, capped width so it can't
                crowd out the logo. Desktop (sm+): single line, full size. */
@@ -84,13 +91,13 @@ export function Header() {
           </Button>
 
           <div className="flex items-center gap-2 sm:gap-4">
-            <Logo onDark={!solid} />
+            <Logo onDark={onDark} />
             <MenuButton
               ref={triggerRef}
               isOpen={open}
               onClick={toggle}
               controlsId={MENU_ID}
-              onDark={!solid}
+              onDark={onDark}
             />
           </div>
         </div>
