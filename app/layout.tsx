@@ -4,6 +4,7 @@ import { fontVariables } from "./fonts";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { ScrollbarOverlay } from "@/components/ui/ScrollbarOverlay";
 import { MetaPixel } from "@/components/analytics/MetaPixel";
 import { CookieConsent } from "@/components/analytics/CookieConsent";
 import "./globals.css";
@@ -60,6 +61,7 @@ export default function RootLayout({
       <body className="min-h-full antialiased">
         <MetaPixel />
         <ScrollProgress />
+        <ScrollbarOverlay />
         <Header />
         {children}
         <Footer />

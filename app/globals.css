@@ -115,6 +115,19 @@
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+
+    /* Native scrollbars are removed outright: a reserved gutter always paints
+       the page background, which read as a pale line down the right edge of
+       dark pages. `ScrollbarOverlay` draws a thumb instead, fading in only
+       while the pointer is at the edge — see components/ui/ScrollbarOverlay. */
+    scrollbar-width: none;
+  }
+
+  /* Chrome/Safari/Edge — applies to every scroll container, not just the page,
+     so no inner panel reintroduces a permanent bar either. */
+  ::-webkit-scrollbar {
+    width: 0;
+    height: 0;
   }
 
   body {
