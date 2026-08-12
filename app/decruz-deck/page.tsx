@@ -148,57 +148,6 @@ export default function DecruzDeckPage() {
           })}
         </ul>
 
-        {/* ── Cover photos ───────────────────────────────────────── */}
-        <section
-          aria-labelledby="deck-photos-heading"
-          className="mt-12 sm:mt-14"
-        >
-          <div className="mb-10 flex flex-col items-center gap-3 text-center">
-            <span className="eyebrow text-blush/70">Photoshoots</span>
-            <h2
-              id="deck-photos-heading"
-              className="font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]"
-            >
-              Here are cover photo examples of professional photos
-            </h2>
-          </div>
-
-          {/* Deliberately not the clip treatment: these read as physical prints
-              — a pale mat around the image, caption set inside the mat, and the
-              middle plate dropped down the page so the row isn't the flat grid
-              the video rows below use. */}
-          <ul className="mx-auto grid max-w-[64rem] gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
-            {deckCoverPhotos.map((photo, i) => (
-              <li
-                key={photo.src}
-                className={`group ${i % 2 === 1 ? "sm:mt-16" : ""}`}
-              >
-                <figure className="rounded-sm bg-paper p-3 pb-0 shadow-[0_24px_60px_rgba(0,0,0,0.55)] transition-transform duration-[420ms] [transition-timing-function:var(--ease-out-soft)] group-hover:-translate-y-2 sm:p-4 sm:pb-0">
-                  <div className="overflow-hidden bg-black">
-                    <Image
-                      src={photo.src}
-                      alt={photo.alt}
-                      width={1080}
-                      height={1350}
-                      sizes="(min-width: 1024px) 20rem, (min-width: 640px) 28rem, 100vw"
-                      className="h-auto w-full transition-transform duration-[900ms] [transition-timing-function:var(--ease-out-soft)] group-hover:scale-[1.04]"
-                    />
-                  </div>
-
-                  <figcaption className="flex flex-col gap-1 px-1 py-4 text-ink sm:py-5">
-                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-ink-muted">
-                      Cover photo · {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <span className="font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.01em]">
-                      {photo.label}
-                    </span>
-                  </figcaption>
-                </figure>
-              </li>
-            ))}
-          </ul>
-        </section>
-
         {/* What the money actually buys: the deliverables themselves, then
             what they earned the clients running them. */}
         <div className="mt-16 sm:mt-20">
@@ -236,6 +185,63 @@ export default function DecruzDeckPage() {
             ))}
           </ul>
         </div>
+      </section>
+
+      {/* ── Cover photos ─────────────────────────────────────────── */}
+      <section
+        aria-labelledby="deck-photos-heading"
+        className="mx-auto max-w-6xl px-[var(--gutter)] pb-[clamp(72px,11vh,128px)]"
+      >
+        <div className="mb-10 flex flex-col items-center gap-3 text-center">
+          <span className="eyebrow text-blush/70">Photoshoots</span>
+          <h2
+            id="deck-photos-heading"
+            className="font-display text-[1.35rem] font-semibold tracking-[-0.01em] text-white sm:text-[1.6rem]"
+          >
+            Here are cover photo examples of professional photos
+          </h2>
+        </div>
+
+        {/* Deliberately not the clip treatment: these read as physical prints
+            — a mat around the image, caption set inside the mat, and the
+            middle plate dropped down the page so the row isn't the flat grid
+            the video rows above use. The mat is black like the page, so a
+            blush edge and glow are what separate the print from the ground. */}
+        <ul className="mx-auto grid max-w-[64rem] gap-8 sm:grid-cols-2 sm:gap-10 lg:grid-cols-3">
+          {deckCoverPhotos.map((photo, i) => (
+            <li
+              key={photo.src}
+              className={`group ${i % 2 === 1 ? "sm:mt-16" : ""}`}
+            >
+              <figure className="relative isolate overflow-hidden rounded-sm border-2 border-blush/60 bg-black p-3 pb-0 shadow-[0_24px_60px_rgba(0,0,0,0.55),0_0_34px_-6px_rgba(250,210,227,0.45)] transition-[transform,border-color,box-shadow] duration-[420ms] [transition-timing-function:var(--ease-out-soft)] group-hover:-translate-y-2 group-hover:border-blush/90 group-hover:shadow-[0_28px_70px_rgba(0,0,0,0.6),0_0_52px_-4px_rgba(250,210,227,0.65)] sm:p-4 sm:pb-0">
+                <span
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_50%_100%,rgba(250,210,227,0.16),transparent_65%)]"
+                />
+
+                <div className="overflow-hidden bg-black">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    width={1080}
+                    height={1350}
+                    sizes="(min-width: 1024px) 20rem, (min-width: 640px) 28rem, 100vw"
+                    className="h-auto w-full transition-transform duration-[900ms] [transition-timing-function:var(--ease-out-soft)] group-hover:scale-[1.04]"
+                  />
+                </div>
+
+                <figcaption className="flex flex-col gap-1 px-1 py-4 text-white sm:py-5">
+                  <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-blush/70">
+                    Cover photo · {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-display text-[1.05rem] font-semibold leading-tight tracking-[-0.01em]">
+                    {photo.label}
+                  </span>
+                </figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* ── Sign-up-today bonuses (dark band) ────────────────────── */}
