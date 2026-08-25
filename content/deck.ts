@@ -209,3 +209,71 @@ export const deckBonuses: DeckItem[] = [
       "We give you a clear, simple plan of what to post so homeowners trust you before they call.",
   },
 ];
+
+/**
+ * Meta Glasses POV content system — the optional add-on pitched between the
+ * cover photos and the sign-up bonuses.
+ */
+export const deckPov = {
+  eyebrow: "Meta POV",
+  heading: "The Seamless 80/20 POV Content System",
+  recommendation:
+    "Highly recommended for contractors on a time crunch. We exclusively recommend our Meta Glasses Content Package for contractors. In this industry, your unique winning angle relies on things you have to show, not just say.",
+  anglesLead:
+    "We identify and capitalize on the top five winning angles for organic contractor content:",
+} as const;
+
+/**
+ * The POV example clip, shot on the glasses — same Cloudinary treatment as the
+ * ad and testimonial clips above, so it hovers, plays and sounds identically.
+ */
+export const deckPovClip: DeckSample = {
+  label: "Meta glasses POV",
+  note: "What a standard POV post looks like — shot hands-free on the job, no crew on site.",
+  src: `${CLOUD}/v1787680241/Plastering_the_brand_new_blocks_walls_at_the_new_Target_they_are_building_on_Gosford_construct_fps4yc.mp4`,
+};
+
+export const deckPovAngles: { title: string; description: string }[] = [
+  {
+    title: "Personality",
+    description: "Letting people connect with who they are hiring.",
+  },
+  {
+    title: "Face of the Business",
+    description: "Building trust by putting a real face to the brand.",
+  },
+  {
+    title: "Expertise",
+    description: "Showing your process and the high quality of your work.",
+  },
+  {
+    title: "Social Proof",
+    description: "Capturing real-time testimonials and happy clients.",
+  },
+  {
+    title: "Consistency",
+    description: "Posting on a reliable schedule to stay top-of-mind.",
+  },
+];
+
+export const deckPovWhy: string[] = [
+  "Zero videographers getting in your way on your job sites.",
+  "Zero paying outside camera crews to come out.",
+  "Zero content plan strategy required on your end — we identify the winning angles from the raw footage you provide to us and do all the heavy lifting.",
+];
+
+export const deckPovBonus = {
+  eyebrow: "🔥 Fast-action bonus",
+  heading: "Move Forward Today",
+  body: "While this content system is optional, it is highly recommended to maximize your trust and reach. If you decide to move forward with us today — alongside your done-for-you ads and free website build — we will include the first two weeks of our Tier 1 Content Plan absolutely FREE.",
+  points: [
+    {
+      label: "What you get",
+      text: "6 professionally edited, POV posts per week (post creative is 100% free of charge).",
+    },
+    {
+      label: "What happens next",
+      text: "After your two free weeks, the standard initial fee for the service begins.",
+    },
+  ],
+} as const;

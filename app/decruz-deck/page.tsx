@@ -6,6 +6,7 @@ import {
   CalendarCheck,
   CalendarRange,
   Camera,
+  CircleSlash,
   Database,
   Film,
   Globe,
@@ -23,6 +24,11 @@ import {
   deckDeliverables,
   deckExamples,
   deckIncluded,
+  deckPov,
+  deckPovAngles,
+  deckPovClip,
+  deckPovBonus,
+  deckPovWhy,
   deckProof,
   deckSampleSpecs,
 } from "@/content/deck";
@@ -242,6 +248,127 @@ export default function DecruzDeckPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* ── Meta Glasses POV content system (optional add-on) ────── */}
+      <section
+        aria-labelledby="deck-pov-heading"
+        className="mx-auto max-w-6xl px-[var(--gutter)] pb-[clamp(72px,11vh,128px)]"
+      >
+        {/* Split screen: copy carries the offer, the reel on the right shows
+            what one of these posts actually looks like in the feed. */}
+        <div className="grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] lg:gap-14">
+          {/* ── Left: the copy ── */}
+          <div className="flex flex-col gap-7">
+            <div className="flex flex-col gap-3">
+              <span className="eyebrow text-blush/70">{deckPov.eyebrow}</span>
+              <h2
+                id="deck-pov-heading"
+                className="font-display text-[1.6rem] font-semibold leading-[1.1] tracking-[-0.02em] text-white sm:text-[2.1rem]"
+              >
+                {deckPov.heading}
+              </h2>
+              <p className="text-[0.975rem] leading-[1.65] text-paper-soft">
+                {deckPov.recommendation}
+              </p>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              <p className="text-[0.975rem] leading-[1.65] text-paper-soft">
+                {deckPov.anglesLead}
+              </p>
+
+              <ul className="grid gap-px overflow-hidden rounded-xl border border-blush/20 bg-blush/20 sm:grid-cols-2">
+                {deckPovAngles.map((angle, i) => (
+                  <li
+                    key={angle.title}
+                    className="relative isolate flex items-start gap-3 bg-black px-5 py-4"
+                  >
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,rgba(250,210,227,0.12),transparent_62%)]"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className="mt-0.5 font-mono text-[0.7rem] font-medium tracking-[0.18em] text-blush/70"
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <div className="flex flex-col gap-1">
+                      <h3 className="font-display text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em] text-white">
+                        {angle.title}
+                      </h3>
+                      <p className="text-[0.9rem] leading-[1.55] text-paper-soft">
+                        {angle.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="flex flex-col gap-3">
+              <h3 className="font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-blush">
+                Why it works
+              </h3>
+              <ul className="flex flex-col gap-2.5">
+                {deckPovWhy.map((line) => (
+                  <li
+                    key={line}
+                    className="flex items-start gap-3 text-[0.925rem] leading-[1.6] text-paper-soft"
+                  >
+                    <CircleSlash
+                      className="mt-1 h-4 w-4 shrink-0 text-blush"
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                    />
+                    {line}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* The limited-time offer — the one block on this section that gets
+                a full blush edge, so it reads as the thing to act on. */}
+            <div className="relative isolate flex flex-col gap-4 overflow-hidden rounded-xl border border-blush/50 bg-black p-6 shadow-[0_0_40px_-10px_rgba(250,210,227,0.35)] sm:p-7">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(110%_100%_at_0%_0%,rgba(250,210,227,0.18),transparent_65%)]"
+              />
+
+              <div className="flex flex-col gap-2">
+                <span className="inline-flex w-fit items-center gap-2 rounded-pill border border-blush/40 px-3.5 py-1.5 font-mono text-[0.65rem] font-medium uppercase tracking-[0.16em] text-blush">
+                  {deckPovBonus.eyebrow}
+                </span>
+                <h3 className="font-display text-[1.35rem] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[1.6rem]">
+                  {deckPovBonus.heading}
+                </h3>
+              </div>
+
+              <p className="text-[0.95rem] leading-[1.65] text-paper-soft">
+                {deckPovBonus.body}
+              </p>
+
+              <ul className="flex flex-col gap-3 border-t border-blush/20 pt-4">
+                {deckPovBonus.points.map((point) => (
+                  <li key={point.label} className="flex flex-col gap-1">
+                    <span className="font-mono text-[0.6rem] uppercase tracking-[0.16em] text-blush/70">
+                      {point.label}
+                    </span>
+                    <span className="text-[0.925rem] leading-[1.55] text-white">
+                      {point.text}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          {/* ── Right: the POV clip ── */}
+          <ul className="mx-auto w-full max-w-[22rem] lg:sticky lg:top-24">
+            <DeckSampleCard sample={deckPovClip} />
+          </ul>
+        </div>
       </section>
 
       {/* ── Sign-up-today bonuses (dark band) ────────────────────── */}
