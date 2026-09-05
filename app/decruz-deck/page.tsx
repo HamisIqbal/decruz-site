@@ -282,7 +282,7 @@ export default function DecruzDeckPage() {
                   sixth cell. Instead the first angle runs the full width as a
                   lead card and the remaining four pair off beneath it — an
                   asymmetric composition that fills exactly five slots. */}
-              <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-blush/20 bg-blush/20 sm:grid-cols-6">
+              <ul className="grid grid-cols-1 auto-rows-fr gap-px overflow-hidden rounded-xl border border-blush/20 bg-blush/20 sm:auto-rows-auto sm:grid-cols-6">
                 {deckPovAngles.map((angle, i) => {
                   const lead = i === 0;
                   return (
@@ -290,7 +290,7 @@ export default function DecruzDeckPage() {
                       key={angle.title}
                       className={`relative isolate flex items-start gap-3 bg-black ${
                         lead
-                          ? "sm:col-span-6 px-5 py-5 sm:px-6 sm:py-6"
+                          ? "sm:col-span-6 px-5 py-4 sm:px-6 sm:py-6"
                           : "sm:col-span-3 px-5 py-4"
                       }`}
                     >
@@ -314,7 +314,7 @@ export default function DecruzDeckPage() {
                         <h3
                           className={`font-display font-semibold leading-tight tracking-[-0.01em] text-white ${
                             lead
-                              ? "text-[1.2rem] sm:text-[1.35rem]"
+                              ? "text-[1.0625rem] sm:text-[1.35rem]"
                               : "text-[1.0625rem]"
                           }`}
                         >
@@ -322,7 +322,9 @@ export default function DecruzDeckPage() {
                         </h3>
                         <p
                           className={`leading-[1.55] text-paper-soft ${
-                            lead ? "text-[0.95rem] sm:max-w-[46ch]" : "text-[0.9rem]"
+                            lead
+                              ? "text-[0.9rem] sm:text-[0.95rem] sm:max-w-[46ch]"
+                              : "text-[0.9rem]"
                           }`}
                         >
                           {angle.description}
