@@ -278,32 +278,59 @@ export default function DecruzDeckPage() {
                 {deckPov.anglesLead}
               </p>
 
-              <ul className="grid gap-px overflow-hidden rounded-xl border border-blush/20 bg-blush/20 sm:grid-cols-2">
-                {deckPovAngles.map((angle, i) => (
-                  <li
-                    key={angle.title}
-                    className="relative isolate flex items-start gap-3 bg-black px-5 py-4"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_90%_at_0%_0%,rgba(250,210,227,0.12),transparent_62%)]"
-                    />
-                    <span
-                      aria-hidden="true"
-                      className="mt-0.5 font-mono text-[0.7rem] font-medium tracking-[0.18em] text-blush/70"
+              {/* Five angles, so a plain 2-column grid would leave a dead
+                  sixth cell. Instead the first angle runs the full width as a
+                  lead card and the remaining four pair off beneath it — an
+                  asymmetric composition that fills exactly five slots. */}
+              <ul className="grid grid-cols-1 gap-px overflow-hidden rounded-xl border border-blush/20 bg-blush/20 sm:grid-cols-6">
+                {deckPovAngles.map((angle, i) => {
+                  const lead = i === 0;
+                  return (
+                    <li
+                      key={angle.title}
+                      className={`relative isolate flex items-start gap-3 bg-black ${
+                        lead
+                          ? "sm:col-span-6 px-5 py-5 sm:px-6 sm:py-6"
+                          : "sm:col-span-3 px-5 py-4"
+                      }`}
                     >
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <div className="flex flex-col gap-1">
-                      <h3 className="font-display text-[1.0625rem] font-semibold leading-tight tracking-[-0.01em] text-white">
-                        {angle.title}
-                      </h3>
-                      <p className="text-[0.9rem] leading-[1.55] text-paper-soft">
-                        {angle.description}
-                      </p>
-                    </div>
-                  </li>
-                ))}
+                      <span
+                        aria-hidden="true"
+                        className={`pointer-events-none absolute inset-0 -z-10 ${
+                          lead
+                            ? "bg-[radial-gradient(120%_100%_at_0%_0%,rgba(250,210,227,0.2),transparent_68%)]"
+                            : "bg-[radial-gradient(120%_90%_at_0%_0%,rgba(250,210,227,0.12),transparent_62%)]"
+                        }`}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className={`mt-0.5 font-mono text-[0.7rem] font-medium tracking-[0.18em] ${
+                          lead ? "text-blush" : "text-blush/70"
+                        }`}
+                      >
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      <div className="flex flex-col gap-1">
+                        <h3
+                          className={`font-display font-semibold leading-tight tracking-[-0.01em] text-white ${
+                            lead
+                              ? "text-[1.2rem] sm:text-[1.35rem]"
+                              : "text-[1.0625rem]"
+                          }`}
+                        >
+                          {angle.title}
+                        </h3>
+                        <p
+                          className={`leading-[1.55] text-paper-soft ${
+                            lead ? "text-[0.95rem] sm:max-w-[46ch]" : "text-[0.9rem]"
+                          }`}
+                        >
+                          {angle.description}
+                        </p>
+                      </div>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
