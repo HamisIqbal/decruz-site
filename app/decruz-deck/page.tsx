@@ -30,6 +30,8 @@ import {
   deckPovBonus,
   deckPovWhy,
   deckProof,
+  deckRoadmap,
+  deckRoadmapStages,
   deckSampleSpecs,
 } from "@/content/deck";
 import { DeckHero } from "@/components/sections/DeckHero";
@@ -398,6 +400,109 @@ export default function DecruzDeckPage() {
             <DeckSampleCard sample={deckPovClip} />
           </ul>
         </div>
+      </section>
+
+      {/* ── Launch roadmap ─────────────────────────────── */}
+      <section
+        aria-labelledby="deck-roadmap-heading"
+        className="mx-auto max-w-6xl px-[var(--gutter)] pb-[clamp(72px,11vh,128px)]"
+      >
+        <div className="mb-12 flex flex-col items-center gap-3 text-center sm:mb-14">
+          <span className="eyebrow text-blush/70">{deckRoadmap.eyebrow}</span>
+          <h2
+            id="deck-roadmap-heading"
+            className="font-display text-[1.75rem] font-semibold leading-[1.05] tracking-[-0.02em] text-white sm:text-[2.4rem]"
+          >
+            {deckRoadmap.heading}
+          </h2>
+          <p className="max-w-[52ch] text-[0.975rem] leading-[1.65] text-paper-soft">
+            {deckRoadmap.intro}
+          </p>
+        </div>
+
+        {/* One connected line, two orientations: a left rail on small screens,
+            a horizontal track threaded through the node row from lg up. The
+            node discs sit on solid black so they punch a hole in the rail. */}
+        <ol className="relative grid gap-0 lg:grid-cols-3 lg:gap-8">
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[1.4375rem] top-4 bottom-14 w-px bg-[linear-gradient(to_bottom,rgba(250,210,227,0.55),rgba(250,210,227,0.22)_60%,rgba(250,210,227,0.06))] lg:hidden"
+          />
+          <span
+            aria-hidden="true"
+            className="pointer-events-none absolute left-[8%] right-[8%] top-[1.4375rem] hidden h-px bg-[linear-gradient(to_right,rgba(250,210,227,0.55),rgba(250,210,227,0.28)_60%,rgba(250,210,227,0.08))] lg:block"
+          />
+
+          {deckRoadmapStages.map((stage, i) => {
+            const last = i === deckRoadmapStages.length - 1;
+            return (
+              <li
+                key={stage.title}
+                className="relative flex gap-5 pb-10 last:pb-0 sm:gap-6 lg:flex-col lg:gap-7 lg:pb-0"
+              >
+                {/* Step marker — number on top, day window read underneath it
+                    on wide screens so the track stays a single clean line. */}
+                <span
+                  aria-hidden="true"
+                  className={`relative z-10 flex h-[2.875rem] w-[2.875rem] shrink-0 items-center justify-center rounded-pill border bg-black font-mono text-[0.75rem] font-medium tracking-[0.14em] ${
+                    last
+                      ? "border-blush/60 text-blush shadow-[0_0_32px_-8px_rgba(250,210,227,0.5)]"
+                      : "border-blush/30 text-blush/80"
+                  }`}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+
+                <div
+                  className={`relative isolate flex flex-1 flex-col gap-3 overflow-hidden rounded-xl border bg-black p-5 sm:p-6 ${
+                    last ? "border-blush/45" : "border-blush/15"
+                  }`}
+                >
+                  <span
+                    aria-hidden="true"
+                    className={`pointer-events-none absolute inset-0 -z-10 ${
+                      last
+                        ? "bg-[radial-gradient(120%_100%_at_0%_0%,rgba(250,210,227,0.18),transparent_66%)]"
+                        : "bg-[radial-gradient(120%_90%_at_0%_0%,rgba(250,210,227,0.10),transparent_62%)]"
+                    }`}
+                  />
+
+                  <span className="w-fit rounded-pill border border-blush/25 px-3 py-1 font-mono text-[0.6rem] font-medium uppercase tracking-[0.16em] text-blush">
+                    {stage.window}
+                  </span>
+
+                  <h3 className="font-display text-[1.15rem] font-semibold leading-tight tracking-[-0.01em] text-white sm:text-[1.35rem]">
+                    {stage.title}
+                  </h3>
+
+                  <p className="text-[0.925rem] leading-[1.6] text-paper-soft">
+                    {stage.description}
+                  </p>
+
+                  {stage.steps.length > 0 && (
+                    <ul className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-2 border-t border-blush/15 pt-4">
+                      {stage.steps.map((step, s) => (
+                        <li key={step} className="flex items-center gap-2">
+                          <span className="rounded-pill border border-blush/20 px-2.5 py-1 font-mono text-[0.6rem] uppercase tracking-[0.14em] text-white">
+                            {step}
+                          </span>
+                          {s < stage.steps.length - 1 && (
+                            <span
+                              aria-hidden="true"
+                              className="font-mono text-[0.7rem] text-blush/50"
+                            >
+                              →
+                            </span>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </li>
+            );
+          })}
+        </ol>
       </section>
 
       {/* ── Sign-up-today bonuses (dark band) ────────────────────── */}

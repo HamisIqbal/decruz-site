@@ -277,3 +277,42 @@ export const deckPovBonus = {
     },
   ],
 } as const;
+
+/**
+ * Launch roadmap — the three stages between signing today and the first leads
+ * landing, drawn as a connected timeline underneath the POV section.
+ */
+export const deckRoadmap = {
+  eyebrow: "Roadmap",
+  heading: "Say you start today.",
+  intro:
+    "Here is exactly how the first few weeks run, from the first shoot day to the first lead in your inbox.",
+} as const;
+
+export const deckRoadmapStages: {
+  window: string;
+  title: string;
+  description: string;
+  steps: string[];
+}[] = [
+  {
+    window: "Days 1–10/14",
+    title: "Script → Shoot → Edit → Launch",
+    description:
+      "We script the ad, shoot the content, edit the ad, and get everything prepared and ready to launch.",
+    steps: ["Script", "Shoot", "Edit", "Launch"],
+  },
+  {
+    window: "Within 10–14 Days",
+    title: "Ads Go Live",
+    description: "Your ads are launched and running.",
+    steps: [],
+  },
+  {
+    window: "Next 48–72 Hours",
+    title: "First Leads",
+    description:
+      "You can expect to start receiving your first leads within 48–72 hours after launch.",
+    steps: [],
+  },
+];
