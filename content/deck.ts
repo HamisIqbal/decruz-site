@@ -297,10 +297,19 @@ export const deckRoadmapStages: {
 }[] = [
   {
     window: "Days 1–10/14",
-    title: "Script → Shoot → Edit → Launch",
+    title: "Onboarding → Script → Shoot → Edit → Launch",
     description:
-      "We script the ad, shoot the content, edit the ad, and get everything prepared and ready to launch.",
-    steps: ["Script", "Shoot", "Edit", "Launch"],
+      "We get you onboarded and set the backend up — CSM onboarding, your CRM, and the Meta ad account, pixel, and tracking. In parallel we script the ad, shoot the content, edit it, and get everything prepared and ready to launch.",
+    steps: [
+      "Onboarding",
+      "CSM setup",
+      "CRM build",
+      "Meta account & pixel",
+      "Script",
+      "Shoot",
+      "Edit",
+      "Launch",
+    ],
   },
   {
     window: "Within 10–14 Days",
