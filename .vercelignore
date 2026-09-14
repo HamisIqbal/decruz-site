@@ -1,0 +1,25 @@
+# Files kept out of `vercel deploy` uploads. Vercel installs dependencies and
+# builds the site itself, so only the source needed for `next build` is sent.
+
+# Dependencies & local build output (rebuilt on Vercel)
+/node_modules
+/.next
+/out
+*.tsbuildinfo
+/next-env.d.ts
+
+# Local env files — set env vars in the Vercel dashboard instead
+.env*
+
+# Git, OS junk & local tooling
+/.git
+/.vercel
+/.claude
+/.mcp.json
+.DS_Store
+
+# Docs & agent instructions (not part of the site)
+/CLAUDE.md
+/AGENTS.md
+/README.md
+/docs
