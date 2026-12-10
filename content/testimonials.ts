@@ -21,6 +21,15 @@ const CLOUD = "https://res.cloudinary.com/dcsewsmhd/video/upload";
 // public ID is requested as .jpg).
 export const testimonials: Testimonial[] = [
   {
+    id: "mim-reel",
+    name: "Omar Tapia",
+    role: "Owner",
+    company: "MIM Construction",
+    quote: "$1.2M from ADU projects in just 7 months.",
+    poster: `${CLOUD}/v1796887880/mim-construction-reel.jpg`,
+    videoSrc: `${CLOUD}/v1796887880/mim-construction-reel.mp4`,
+  },
+  {
     id: "angel-trujillo",
     name: "Angel Trujillo",
     company: "Trujillo Masonry & Pools",
@@ -52,6 +61,33 @@ export const testimonials: Testimonial[] = [
     company: "Absolute Tile Kitchen and Bath",
     poster: `/testimonials/armando.webp`,
     videoSrc: `${CLOUD}/v1782490462/testimonialnew_tcabw7.mp4`,
+  },
+  // TODO(client): real names/companies for the three reels below — the clips
+  // are captioned montages of several contractors with no on-screen names.
+  // Quotes are the caption on each reel's first frame (its poster).
+  {
+    id: "reel-02",
+    name: "Central Valley Contractor",
+    company: "Epoxy Flooring",
+    quote: "+$33k in epoxy jobs.",
+    poster: `${CLOUD}/v1796887240/testimonial-02.jpg`,
+    videoSrc: `${CLOUD}/v1796887240/testimonial-02.mp4`,
+  },
+  {
+    id: "reel-03",
+    name: "Central Valley Contractor",
+    company: "deCRUZ client",
+    quote: "Contractor exposes the secret to content.",
+    poster: `${CLOUD}/v1796887324/testimonial-03.jpg`,
+    videoSrc: `${CLOUD}/v1796887324/testimonial-03.mp4`,
+  },
+  {
+    id: "reel-01",
+    name: "Central Valley Contractors",
+    company: "deCRUZ clients",
+    quote: "Contractor reacts to their first ad film day.",
+    poster: `${CLOUD}/v1796887165/testimonial-01.jpg`,
+    videoSrc: `${CLOUD}/v1796887165/testimonial-01.mp4`,
   },
   {
     // Same person/details as the Cameron clip (id: "cameron"), per client.

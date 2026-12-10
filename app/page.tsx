@@ -1,6 +1,7 @@
 import { Hero } from "@/components/hero/Hero";
 import { ReviewsSection } from "@/components/sections/ReviewsSection";
 import { TestimonialGallery } from "@/components/sections/TestimonialGallery";
+import { OnLocationSection } from "@/components/sections/OnLocationSection";
 import { BrandStatement } from "@/components/sections/BrandStatement";
 import { WhyChooseSection } from "@/components/sections/WhyChooseSection";
 import { SocialProof } from "@/components/sections/SocialProof";
@@ -11,6 +12,7 @@ export default function Home() {
     <main>
       <Hero />
       <TestimonialGallery />
+      <OnLocationSection />
       <ReviewsSection />
       <BrandStatement />
       <WhyChooseSection />
