@@ -10,7 +10,7 @@ import {
 
 /**
  * "Flown out by national builders" social-proof band: editorial story on the
- * left, the client pull quote on the right, then one row of behind-the-scenes
+ * left, the client pull quote on the right, then a grid of behind-the-scenes
  * clips (2-up on mobile, 4-up from `sm`).
  *
  * Clips are muted, looping, width-capped 8s previews from Cloudinary, each

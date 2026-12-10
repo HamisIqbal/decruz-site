@@ -31,6 +31,30 @@ export const onLocation = {
 
 export const onLocationClips: OnLocationClip[] = [
   {
+    id: "bts-broll-2",
+    label: "Filming on site",
+    videoSrc: `${CLOUD}/v1796896336/bts-broll-2.mp4`,
+    start: 0,
+  },
+  {
+    id: "bts-pov-broll",
+    label: "POV: shoot day",
+    videoSrc: `${CLOUD}/v1796896512/bts-pov-broll.mp4`,
+    start: 0,
+  },
+  {
+    id: "bts-broll-3",
+    label: "On the job",
+    videoSrc: `${CLOUD}/v1796896688/bts-broll-3.mp4`,
+    start: 0,
+  },
+  {
+    id: "bts-h2-pov-content",
+    label: "Finished content",
+    videoSrc: `${CLOUD}/v1796896859/bts-h2-pov-content.mp4`,
+    start: 4,
+  },
+  {
     id: "bts-012",
     label: "Client walkthrough",
     videoSrc: `${CLOUD}/v1796889113/testimonial-vid-012.mp4`,
