@@ -43,3 +43,6 @@ next-env.d.ts
 # local agent tooling (not part of the site)
 /.claude/
 .mcp.json
+
+# raw source videos (served from Cloudinary, not from /public)
+/public/testimonials/*.mp4
