@@ -31,6 +31,14 @@ export const onLocation = {
 
 export const onLocationClips: OnLocationClip[] = [
   {
+    // Raw footage from the shoot day for the national flooring company that
+    // flew Adan out.
+    id: "bts-national-flooring",
+    label: "National flooring co. shoot",
+    videoSrc: `${CLOUD}/v1797252447/bts-national-flooring.mp4`,
+    start: 0,
+  },
+  {
     id: "bts-broll-2",
     label: "Filming on site",
     videoSrc: `${CLOUD}/v1796896336/bts-broll-2.mp4`,
@@ -47,12 +55,6 @@ export const onLocationClips: OnLocationClip[] = [
     label: "On the job",
     videoSrc: `${CLOUD}/v1796896688/bts-broll-3.mp4`,
     start: 0,
-  },
-  {
-    id: "bts-h2-pov-content",
-    label: "Finished content",
-    videoSrc: `${CLOUD}/v1796896859/bts-h2-pov-content.mp4`,
-    start: 4,
   },
   {
     id: "bts-012",
