@@ -269,16 +269,22 @@ function TestimonialCard({
       </span>
 
       {/* Caption */}
-      <span className="absolute inset-x-0 bottom-0 flex flex-col gap-1 p-5">
+      <span className="absolute inset-x-0 bottom-0 flex flex-col p-5">
         <span className="font-display text-lg font-semibold leading-tight">
           {t.name}
         </span>
-        <span className="font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper-muted">
+        <span className="mt-1 font-mono text-[0.7rem] uppercase tracking-[0.12em] text-paper-muted">
           {t.role ? `${t.role} · ${t.company}` : t.company}
         </span>
+        {/* Hover quote takes no space until shown, so the name + company sit
+            at the same height on every card, with or without a quote. */}
         {t.quote ? (
-          <span className="mt-2 max-w-[26ch] text-sm text-paper-soft opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100">
-            “{t.quote}”
+          <span className="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 group-hover:grid-rows-[1fr] group-hover:opacity-100 group-focus-visible:grid-rows-[1fr] group-focus-visible:opacity-100">
+            <span className="overflow-hidden">
+              <span className="block max-w-[26ch] pt-2 text-sm text-paper-soft">
+                “{t.quote}”
+              </span>
+            </span>
           </span>
         ) : null}
       </span>
